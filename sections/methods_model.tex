@@ -1,0 +1,38 @@
+% ============================================================================================
+%  SUBSECTION: Model Architecture and Attention Arms
+%  OWNER:  Jovan
+%  LENGTH: two paragraphs + the softmax and sigmoid equations
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: config.py, v3_best_hp.json, v1 Sections III-D and III-E (equations are there)
+%  KEYS YOU MAY CITE: che2018grud, vaswani2017attention, lin2017focal, wortsman2022soups, ramapuram2025sigmoid
+% ============================================================================================
+
+\subsection{Model Architecture and Attention Arms}
+
+
+% ---- Architecture ----
+% > NAVI: GRU-D decay \cite{che2018grud}, clinical embedding (value, missingness and static pathways), sinusoidal ICU-hour encoding.
+% > Causally masked Transformer encoder \cite{vaswani2017attention}: hour t sees only hours up to t.
+% > Width 768, 4 layers x 8 heads, FFN x3, dropout 0.148, 24.3 M parameters; three heads (t+1, t+3, t+6) + a next-hour head used only in training (weight 0.05).
+% > Hyperparameters from a 30-trial Optuna search: lr 2.53e-5, batch 32; focal loss gamma = 1 \cite{lin2017focal}; up to 24 epochs, patience 8; top-5 checkpoint averaging \cite{wortsman2022soups}.
+
+% ---- Softmax and sigmoid arms ----
+% > Score z = q k / sqrt(d_h); softmax equation: weights compete and sum to 1.
+% > Sigmoid equation sigma(z - log T) \cite{ramapuram2025sigmoid}: each weight set independently.
+% > Same initial weights and batches (tested); sigmoid used 2x warmup, with a softmax warmup control.
+% > Five seeds each (42, 1042, 2042, 3042, 4042); kernel arm exploratory, three seeds.
+
+% EXAMPLE of the style (rewrite it in your own words, do not copy):
+% NAVI passes every ICU hour through a GRU-D decay layer~\cite{che2018grud} before a causally masked Transformer encoder.
+
+\TODO{Jovan: write this part, then delete this line}

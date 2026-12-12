@@ -1,0 +1,29 @@
+% ============================================================================================
+%  SUBSECTION: Data Partitioning
+%  OWNER:  Stavey
+%  LENGTH: one paragraph
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: config.py (SPLIT_SHA1, RESERVED_FOLDS), v1 Section III-C
+%  KEYS YOU MAY CITE: (none needed)
+% ============================================================================================
+
+\subsection{Data Partitioning}
+
+% > Six subject-exclusive folds ordered by time (SHA-1 65441cff1a47): FIT 33,057, VAL 5,880, LOC 6,340, CONF-A 4,060, CONF-B 4,167, EXT 2,571 subjects.
+% > What each fold is for, one sentence each: FIT trains, VAL selects, LOC sets the causal thresholds, CONF-A confirms them, CONF-B confirms the explanation-layer choice, EXT is the final test opened once.
+% > Preprocessing statistics from FIT only; a code guard opens each reserved fold once, in order.
+
+% EXAMPLE of the style (rewrite it in your own words, do not copy):
+% The data were split once into six folds by patient, so that no patient appears in two folds.
+
+\TODO{Stavey: write this part, then delete this line}

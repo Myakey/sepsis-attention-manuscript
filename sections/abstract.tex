@@ -1,0 +1,29 @@
+% ============================================================================================
+%  PART: Abstract (inside \begin{abstract} in main.tex)
+%  OWNER:  Miaki
+%  LENGTH: 150-250 words, one paragraph, no citations. WRITE LAST.
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: RESULTS_SUMMARY.md
+%  KEYS YOU MAY CITE: (none needed)
+% ============================================================================================
+
+
+% > Interpretability problem: attention maps are shown as explanations but rarely tested against networks that could not have learned what they appear to show.
+% > What we did: NAVI forecasts Sepsis-3 onset 1, 3 and 6 h ahead on 74,704 MIMIC-IV ICU stays; leak-free split; plan frozen in advance.
+% > How: matched softmax and sigmoid arms, five seeds each; untrained and label-shuffled controls; correlational screen, matched interventions with shams, deletion.
+% > Performance: AUROC 0.838-0.846 on the untouched fold; 0.69-0.70 on PhysioNet 2019.
+% > Main result: attention is used (zeroing costs 0.13-0.16 AUROC) but does not track SOFA beyond the controls; no severity-selective redistribution in 10 models.
+% > Exploratory: attention followed recency beyond both controls.
+% > Take-home: test attention maps against control networks before showing them as explanations.
+
+\TODO{Miaki: write this part, then delete this line}

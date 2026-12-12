@@ -1,0 +1,56 @@
+% ============================================================================================
+%  SUBSECTION: Attention Analyses
+%  OWNER:  Miaki
+%  LENGTH: five short subsections (headings already below)
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: RESULTS_SUMMARY.md, 01_FULL_RESULTS_REPORT.md, NAVI_run_log.xlsx (Knockouts sheet)
+%  KEYS YOU MAY CITE: (none needed)
+% ============================================================================================
+
+\subsection{Attention Analyses}
+
+
+% ---- The model uses its attention ----
+% > Zeroing attention: -0.13 to -0.16 AUROC (softmax); uniform rows -0.16 to -0.18. Sigmoid: zeroing -0.08 to -0.10; uniform rows -0.01 to -0.02 in 4 seeds.
+
+% ---- The severity screen (add Table: E per seed) ----
+% > Softmax: 0/32 heads above band 0.346; E = -8, -7, -8, -8, -8; ABSENT; robust to four checks.
+% > Sigmoid: PRESENT on its own scale (E = 3, 2, 5, 4, 7), seed-dependent on the shared scale; why: gates open more overall in sicker windows.
+% > Heterogeneity: I^2 0.96; 88% of prediction intervals include zero.
+
+% ---- Interventions (add Table: d, c, lambda, kappa) ----
+% > Exact identities 0.0; d and c PRESENT in both arms; lambda ABSENT in all 10 models; sigmoid kappa -0.15 to +0.05; same-sign replication on EXT; interchange analysis inconclusive.
+
+% ---- Allocation barely moves the prediction ----
+% > Splice moves the t+1 logit -0.084 SD; +2 on one hour moves it <= 0.006 SD (softmax), <= 0.021 SD (sigmoid); softmax renormalizes, sigmoid does not.
+
+% ---- Deletion ----
+% > Raw attention -0.143 [-0.204, -0.090] vs random -0.028; only IG positive (+0.086). Unsigned: attention beats random (+0.143 softmax, +0.097 sigmoid).
+
+% ---- What attention follows (exploratory) -- check every number against the notebook 07 output ----
+% > Recency and query hour beyond both bands, both arms, 5/5 seeds; abnormality beyond both bands; severity ABSENT in the joint model.
+% > Time share 0.154 (untrained 0.071, shuffled 0.095); last 6 h x1.66, query hour x2.09; septic sample same verdicts; draw vs value: softmax follows the draw, sigmoid the value.
+
+\subsubsection{The Model Uses Its Attention}
+
+\subsubsection{The Severity Screen}
+
+\subsubsection{Interventions}
+
+\subsubsection{Allocation Barely Moves the Prediction}
+
+\subsubsection{Deletion}
+
+\subsubsection{What Attention Follows (Exploratory)}
+
+\TODO{Miaki: write this part, then delete this line}

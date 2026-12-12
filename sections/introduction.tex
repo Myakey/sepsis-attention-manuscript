@@ -1,0 +1,54 @@
+% ============================================================================================
+%  SECTION: Introduction
+%  OWNER:  Miaki
+%  LENGTH: about 8 paragraphs (one per step)
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: v1 reference draft, Section I
+%  KEYS YOU MAY CITE: jain2019attention, serrano2019interpretable, wiegreffe2019attention, bibal2022debate, adebayo2018sanity, ismail2020benchmark, jacovi2020faithful, singer2016sepsis3, fleuren2020ml, moor2021review, wong2021epic, kamran2024pretreatment, ramapuram2025sigmoid
+% ============================================================================================
+
+\section{Introduction}
+
+
+% ---- Step 1: interpretability is the problem ----
+% > Deep models are entering high-stakes decisions, and users ask why a model made a prediction.
+% > Attention weights are the most common answer for Transformers: they come with every prediction and look like an importance map.
+% > Reading attention as an explanation carries an implicit claim: that the map reflects something meaningful about the input.
+
+% ---- Step 2: that claim is contested ----
+% > Attention can be changed substantially without changing predictions \cite{jain2019attention,serrano2019interpretable}.
+% > Whether attention explains depends on how explanation is defined and tested \cite{wiegreffe2019attention,bibal2022debate}.
+% > Saliency maps can look the same for trained and randomized networks \cite{adebayo2018sanity}; saliency also does poorly on time series \cite{ismail2020benchmark}.
+
+% ---- Step 3: plausible is not faithful ----
+% > Plausibility vs faithfulness \cite{jacovi2020faithful}; 'does attention track severity' is a plausibility question; knockouts and deletion test faithfulness.
+
+% ---- Step 4: why it matters in clinical time series ----
+% > Clinical attention models show attention maps to clinicians \TODO{RETAIN / MGP-AttTCN: verify and add to references.bib first}.
+% > A map that looks clinically sensible may come from the architecture rather than from what the model learned.
+
+% ---- Step 5: sepsis as the test case ----
+% > Sepsis definition \cite{singer2016sepsis3}; develops within hours.
+% > ICU AUROC 0.68-0.99 \cite{fleuren2020ml}; about 80% of 22 ICU studies used cross-validation, 3 validated externally \cite{moor2021review}; deployed models did worse \cite{wong2021epic,kamran2024pretreatment}.
+% > Severity has a standard measure (SOFA), which gives a concrete property to test attention against.
+
+% ---- Step 6: the gap (finish the related-work search before making this final; no 'first') ----
+% > Rarely tested together: comparison with networks that could not have learned the property, input interventions, held-out confirmation.
+
+% ---- Step 7: our two questions ----
+% > Q1: does attention track SOFA beyond untrained and label-shuffled networks? Q2: learned, or a by-product of softmax normalization (sigmoid arm \cite{ramapuram2025sigmoid})?
+
+% ---- Step 8: contributions and roadmap ----
+% > Four contributions (leak-free model with external test; pre-specified test against controls + interventions; reusable protocol; exploratory account of what attention follows); one sentence on what each section does.
+
+\TODO{Miaki: write this part, then delete this line}

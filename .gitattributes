@@ -1,0 +1,8 @@
+# Keep line endings consistent between Windows, WSL, Mac and Linux.
+# Without this, every line can show as "changed" when a Windows user commits.
+* text=auto eol=lf
+*.tex  text eol=lf
+*.bib  text eol=lf
+*.png  binary
+*.jpg  binary
+*.pdf  binary

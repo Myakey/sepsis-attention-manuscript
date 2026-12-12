@@ -1,0 +1,37 @@
+% ============================================================================================
+%  SUBSECTION: Correlational Screen, Interventions and Deletion
+%  OWNER:  Miaki
+%  LENGTH: three paragraphs + the equations already in the v1 draft
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: PREREGISTRATION.md, v1 Sections III-J, III-K, III-L
+%  KEYS YOU MAY CITE: greenacre2021coda, dersimonian1986meta, riley2011random, heimersheim2024patching, geiger2025causal, geiger2024das, deyoung2020eraser, kobayashi2020norm, abnar2020flow, sundararajan2017ig
+% ============================================================================================
+
+\subsection{Correlational Screen, Interventions and Deletion}
+
+
+% ---- Screen ----
+% > 800 + 800 VAL stays; 24 query hours per stay from position 8.
+% > DV: row-centered score for softmax \cite{greenacre2021coda}; log-weight for sigmoid, plus the centered score for both.
+% > Per-stay regression on SOFA with recency, position, density and deviation; random-effects pooling \cite{dersimonian1986meta}.
+% > Pass rule, control band, E, PRESENT / ABSENT / seed-dependent; heterogeneity \cite{riley2011random}; knockouts (zero and uniform rows).
+
+% ---- Interventions ----
+% > Splice one hour from a matched severe donor (SOFA >= 9) vs a sham donor (SOFA <= 3); matching rules; readout >= 6 h later \cite{heimersheim2024patching}.
+% > Statistics d, c, lambda, and kappa for sigmoid; bands; LOC -> CONF-A -> same sign on EXT.
+% > Four exact identities; logit sites; interchange analysis \cite{geiger2025causal}; DAS gate \cite{geiger2024das}.
+
+% ---- Deletion ----
+% > Comprehensiveness \cite{deyoung2020eraser}: remove the top 20% of hours per method vs random order; methods: raw, centered, norm-weighted \cite{kobayashi2020norm}, rollout \cite{abnar2020flow}, Integrated Gradients \cite{sundararajan2017ig}, gradient x input.
+
+\TODO{Miaki: write this part, then delete this line}

@@ -1,0 +1,29 @@
+% ============================================================================================
+%  SUBSECTION: Baselines
+%  OWNER:  Andrew
+%  LENGTH: one paragraph
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: NAVI_run_log.xlsx (sheets 'All Runs' and 'HP 06 LR Grid'), v1 Section III-G
+%  KEYS YOU MAY CITE: ke2017lightgbm, che2018grud, hochreiter1997lstm, peng2023rwkv, zhu2025ka, chawla2002smote
+% ============================================================================================
+
+\subsection{Baselines}
+
+% > LightGBM \cite{ke2017lightgbm} with and without the ICU hour; GRU-D \cite{che2018grud}; LSTM \cite{hochreiter1997lstm}; an RWKV-style network \cite{peng2023rwkv}; KA-Transformer \cite{zhu2025ka} under our protocol.
+% > Same folds, labels and inputs; learning rate chosen from three values on VAL; three seeds; NAVI's tuning budget was larger (30 Optuna trials).
+% > Class-balancing variants: oversampling positive windows, and SMOTE \cite{chawla2002smote} for LightGBM.
+
+% EXAMPLE of the style (rewrite it in your own words, do not copy):
+% To put NAVI's performance in context, we trained LightGBM~\cite{ke2017lightgbm}, GRU-D~\cite{che2018grud} and an LSTM~\cite{hochreiter1997lstm} on the same folds.
+
+\TODO{Andrew: write this part, then delete this line}

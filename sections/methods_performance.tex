@@ -1,0 +1,27 @@
+% ============================================================================================
+%  SUBSECTION: Performance Evaluation and Intended Use
+%  OWNER:  Andrew
+%  LENGTH: one paragraph
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: config.py, v1 Section III-I
+%  KEYS YOU MAY CITE: vancalster2019calibration, reyna2020physionet, mcdermott2024auprc
+% ============================================================================================
+
+\subsection{Performance Evaluation and Intended Use}
+
+% > AUROC, AUPRC \cite{mcdermott2024auprc}, calibration slope and ECE \cite{vancalster2019calibration}; stay-level bootstrap with 300 resamples; differences on identical rows.
+% > Gate before any attention analysis: AUROC CI above LightGBM and AUPRC >= 3x the positive rate, at every horizon.
+% > One EXT pass; PhysioNet 2019 \cite{reyna2020physionet} with the 33 shared variables, matched stratum (onset >= 4 h, stay >= 8 h).
+% > Intended use in one sentence: flags patients for a second look; not a diagnosis and not tested at the bedside.
+
+\TODO{Andrew: write this part, then delete this line}

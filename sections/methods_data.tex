@@ -1,0 +1,39 @@
+% ============================================================================================
+%  SUBSECTION: Data Source, Cohort and Inputs
+%  OWNER:  Stavey
+%  LENGTH: two paragraphs
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: 01_FULL_RESULTS_REPORT.md (cohort lines), config.py, v1 Section III-A
+%  KEYS YOU MAY CITE: johnson2023mimiciv, che2018grud
+% ============================================================================================
+
+\subsection{Data Source, Cohort and Inputs}
+
+
+% ---- Data and cohort ----
+% > MIMIC-IV v3.1 \cite{johnson2023mimiciv}; ICU stays converted to hourly rows.
+% > 74,704 stays, 56,075 patients, 3,966,669 rows, 1.15% positive.
+% > Each stay represented by its most recent 168 hours; 96.0% of stays scored from ICU hour 1.
+
+% ---- Inputs and missing data ----
+% > 36 time-varying variables (vitals, blood gases, chemistry, hematology, GCS, urine output) plus statics (age, hospital-to-ICU time, unit, sex).
+% > Each variable as three channels: value, measured indicator, hours since last measured.
+% > Forward fill combined with GRU-D learned decay toward the mean \cite{che2018grud}; never filled backward. Why decay: labs are missing in 91-99% of hours.
+% > SOFA, suspicion and onset columns are excluded from the inputs; an automated test confirms none reach the model.
+
+% EXAMPLE of the style (rewrite it in your own words, do not copy):
+% We used MIMIC-IV version 3.1~\cite{johnson2023mimiciv} and converted every ICU stay into hourly rows.
+
+% Table 1 (cohort characteristics by fold) goes here later -- Miaki will add it.
+
+\TODO{Stavey: write this part, then delete this line}

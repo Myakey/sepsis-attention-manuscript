@@ -1,0 +1,31 @@
+% ============================================================================================
+%  SUBSECTION: Performance and Benchmark
+%  OWNER:  Andrew
+%  LENGTH: two paragraphs + one table
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: RESULTS_SUMMARY.md, NAVI_run_log.xlsx (sheets 'Seeds Summary', 'Evaluations', 'Comparisons'), v1 Table I
+%  KEYS YOU MAY CITE: (none needed)
+% ============================================================================================
+
+\subsection{Performance and Benchmark}
+
+% > VAL: softmax 0.806 +/- 0.003, sigmoid 0.799 +/- 0.005; sigmoid behind in 5/5 seeds by 0.007.
+% > Gate passed by both arms at every horizon; shuffled-label networks 0.47-0.53 (no label leakage).
+% > EXT: softmax 0.838-0.846 (calibration slope 1.06-1.08), sigmoid 0.826-0.837.
+% > Benchmark vs NAVI on VAL: RWKV +0.010 [+0.005, +0.017], KA +0.001, LSTM -0.027, GRU-D -0.038, LightGBM -0.040 (Table).
+% > By ICU hour at t+6: 0.66 (hours 1-6) to 0.87 (hours 49-168); at the F1 threshold sensitivity 10-21% at precision 6-9%; class balancing never helped (-0.018 to -0.022).
+
+% EXAMPLE of the style (rewrite it in your own words, do not copy):
+% On VAL, the softmax arm reached a mean AUROC of 0.806 over five seeds.
+
+\TODO{Andrew: write this part, then delete this line}

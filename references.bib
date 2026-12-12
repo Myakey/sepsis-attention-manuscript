@@ -1,0 +1,363 @@
+% =====================================================================================
+% references.bib -- ALL references for this paper are already here. Do not add new
+% entries without telling Miaki: every reference must be checked against its PDF first.
+% How to cite:  ...as shown before~\cite{jain2019attention}.   Several: \cite{key1,key2}
+% The list of keys by topic is in CITATION_KEYS.md.
+% =====================================================================================
+
+% =====================================================================================
+% references.bib: Does Attention Track Severity? (draft, 2 December 2026)
+% Only references marked [PDF], [web] or [abstract] in 11_RESOURCES.md are here.
+% "and others" renders as "et al.". The papers themselves were verified, but co-author
+% lists, pages and titles were typed for this file: check EVERY entry against its PDF
+% (or the publisher's citation export) before submission. Fields marked note={verify ...}
+% are known to need it. Items that were NOT READ are in
+% references_TO_VERIFY.bib and must not be cited until checked.
+% =====================================================================================
+
+% ---------- Clinical, data, sepsis prediction ----------
+@article{singer2016sepsis3,
+  author  = {Singer, Mervyn and Deutschman, Clifford S. and Seymour, Christopher Warren and others},
+  title   = {The Third International Consensus Definitions for Sepsis and Septic Shock ({Sepsis-3})},
+  journal = {JAMA}, year = {2016}, volume = {315}, number = {8}, pages = {801--810}}
+
+@article{johnson2023mimiciv,
+  author  = {Johnson, Alistair E. W. and Bulgarelli, Lucas and Shen, Lu and others},
+  title   = {{MIMIC-IV}, a freely accessible electronic health record dataset},
+  journal = {Scientific Data}, year = {2023}, volume = {10}, pages = {1}}
+
+@article{johnson2018comparative,
+  author  = {Johnson, Alistair E. W. and Aboab, Jerome and Raffa, Jesse D. and others},
+  title   = {A Comparative Analysis of Sepsis Identification Methods in an Electronic Database},
+  journal = {Critical Care Medicine}, year = {2018}, volume = {46}, number = {4}, pages = {494--499}}
+
+@article{reyna2020physionet,
+  author  = {Reyna, Matthew A. and Josef, Christopher S. and Jeter, Russell and others},
+  title   = {Early Prediction of Sepsis From Clinical Data: The {PhysioNet/Computing} in Cardiology Challenge 2019},
+  journal = {Critical Care Medicine}, year = {2020}, volume = {48}, number = {2}, pages = {210--217}}
+
+@article{moor2021review,
+  author  = {Moor, Michael and Rieck, Bastian and Horn, Max and Jutzeler, Catherine R. and Borgwardt, Karsten},
+  title   = {Early Prediction of Sepsis in the {ICU} Using Machine Learning: A Systematic Review},
+  journal = {Frontiers in Medicine}, year = {2021}, volume = {8}, pages = {607952}}
+
+@article{fleuren2020ml,
+  author  = {Fleuren, Lucas M. and Klausch, Thomas L. T. and Zwager, Charlotte L. and others},
+  title   = {Machine learning for the prediction of sepsis: a systematic review and meta-analysis of diagnostic test accuracy},
+  journal = {Intensive Care Medicine}, year = {2020}, volume = {46}, pages = {383--400}}
+
+@article{moor2023multisite,
+  author  = {Moor, Michael and Bennett, Nicolas and Ple{\v{c}}ko, Drago and others},
+  title   = {Predicting sepsis using deep learning across international sites: a retrospective development and validation study},
+  journal = {eClinicalMedicine}, year = {2023}, volume = {62}, pages = {102124},
+  note    = {Abstract read only; numbers quoted from preprint arXiv:2107.05230; verify title and full text}}
+
+@article{nemati2018aise,
+  author  = {Nemati, Shamim and Holder, Andre and Razmi, Fereshteh and Stanley, Matthew D. and Clifford, Gari D. and Buchman, Timothy G.},
+  title   = {An Interpretable Machine Learning Model for Accurate Prediction of Sepsis in the {ICU}},
+  journal = {Critical Care Medicine}, year = {2018}, volume = {46}, number = {4}, pages = {547--553},
+  note    = {verify: add PDF to Resources}}
+
+@article{desautels2016insight,
+  author  = {Desautels, Thomas and Calvert, Jacob and Hoffman, Jana and others},
+  title   = {Prediction of Sepsis in the Intensive Care Unit With Minimal Electronic Health Record Data: A Machine Learning Approach},
+  journal = {JMIR Medical Informatics}, year = {2016}, volume = {4}, number = {3}, pages = {e28},
+  note    = {AUROCs quoted via moor2021review and shashikumar2019deepaise}}
+
+@article{scherpf2019gru,
+  author  = {Scherpf, Matthieu and Gr{\"a}{\ss}er, Felix and Malberg, Hagen and Zaunseder, Sebastian},
+  title   = {Predicting sepsis with a recurrent neural network using the {MIMIC III} database},
+  journal = {Computers in Biology and Medicine}, year = {2019}, volume = {113}, pages = {103395}}
+
+@misc{shashikumar2019deepaise,
+  author = {Shashikumar, Supreeth P. and Josef, Christopher S. and Sharma, Ashish and Nemati, Shamim},
+  title  = {{DeepAISE} -- An End-to-End Development and Deployment of a Recurrent Neural Survival Model for Early Prediction of Sepsis},
+  year   = {2019}, eprint = {1908.04759}, archivePrefix = {arXiv}}
+
+@article{zhu2025ka,
+  author  = {Zhu, Y. and Cheng, X. and Zhang, X. and Zhang, X. and Hong, Y. and Wang, X. and Xiao, Y.},
+  title   = {Application of the {KA-Transformer} model to early sepsis prediction},
+  journal = {Discover Applied Sciences}, year = {2025}, volume = {7}, pages = {218},
+  note    = {verify first names and exact author list against the PDF (DECISIONS O4)}}
+
+@article{wong2021epic,
+  author  = {Wong, Andrew and Otles, Erkin and Donnelly, John P. and others},
+  title   = {External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients},
+  journal = {JAMA Internal Medicine}, year = {2021}, volume = {181}, number = {8}, pages = {1065--1070}}
+
+@article{kamran2024pretreatment,
+  author  = {Kamran, Fahad and Tjandra, Donna and Heiler, Andrew and others},
+  title   = {Evaluation of Sepsis Prediction Models before Onset of Treatment},
+  journal = {NEJM AI}, year = {2024}, volume = {1}, number = {3}, doi = {10.1056/AIoa2300032}}
+
+@article{harutyunyan2019benchmark,
+  author  = {Harutyunyan, Hrayr and Khachatrian, Hrant and Kale, David C. and Ver Steeg, Greg and Galstyan, Aram},
+  title   = {Multitask learning and benchmarking with clinical time series data},
+  journal = {Scientific Data}, year = {2019}, volume = {6}, pages = {96}}
+
+@article{agniel2018biases,
+  author  = {Agniel, Denis and Kohane, Isaac S. and Weber, Griffin M.},
+  title   = {Biases in electronic health record data due to processes within the healthcare system: retrospective observational study},
+  journal = {BMJ}, year = {2018}, volume = {361}, pages = {k1479}, doi = {10.1136/bmj.k1479}}
+
+% ---------- Interpretability ----------
+@inproceedings{jain2019attention,
+  author    = {Jain, Sarthak and Wallace, Byron C.},
+  title     = {Attention is not Explanation},
+  booktitle = {Proceedings of NAACL-HLT}, year = {2019}, pages = {3543--3556}}
+
+@inproceedings{wiegreffe2019attention,
+  author    = {Wiegreffe, Sarah and Pinter, Yuval},
+  title     = {Attention is not not Explanation},
+  booktitle = {Proceedings of EMNLP-IJCNLP}, year = {2019}, pages = {11--20}}
+
+@inproceedings{serrano2019interpretable,
+  author    = {Serrano, Sofia and Smith, Noah A.},
+  title     = {Is Attention Interpretable?},
+  booktitle = {Proceedings of ACL}, year = {2019}, pages = {2931--2951}}
+
+@inproceedings{bibal2022debate,
+  author    = {Bibal, Adrien and Cardon, R{\'e}mi and Alfter, David and others},
+  title     = {Is Attention Explanation? An Introduction to the Debate},
+  booktitle = {Proceedings of ACL}, year = {2022}, pages = {3889--3900}, note = {abstract read only}}
+
+@inproceedings{adebayo2018sanity,
+  author    = {Adebayo, Julius and Gilmer, Justin and Muelly, Michael and Goodfellow, Ian and Hardt, Moritz and Kim, Been},
+  title     = {Sanity Checks for Saliency Maps},
+  booktitle = {Advances in Neural Information Processing Systems 31}, year = {2018}}
+
+@inproceedings{kobayashi2020norm,
+  author    = {Kobayashi, Goro and Kuribayashi, Tatsuki and Yokoi, Sho and Inui, Kentaro},
+  title     = {Attention is Not Only a Weight: Analyzing Transformers with Vector Norms},
+  booktitle = {Proceedings of EMNLP}, year = {2020}, pages = {7057--7075}}
+
+@inproceedings{abnar2020flow,
+  author    = {Abnar, Samira and Zuidema, Willem},
+  title     = {Quantifying Attention Flow in Transformers},
+  booktitle = {Proceedings of ACL}, year = {2020}, pages = {4190--4197}}
+
+@inproceedings{sundararajan2017ig,
+  author    = {Sundararajan, Mukund and Taly, Ankur and Yan, Qiqi},
+  title     = {Axiomatic Attribution for Deep Networks},
+  booktitle = {Proceedings of ICML}, series = {PMLR}, volume = {70}, year = {2017}, pages = {3319--3328}}
+
+@inproceedings{deyoung2020eraser,
+  author    = {DeYoung, Jay and Jain, Sarthak and Rajani, Nazneen Fatema and others},
+  title     = {{ERASER}: A Benchmark to Evaluate Rationalized {NLP} Models},
+  booktitle = {Proceedings of ACL}, year = {2020}, pages = {4443--4458}}
+
+@inproceedings{jacovi2020faithful,
+  author    = {Jacovi, Alon and Goldberg, Yoav},
+  title     = {Towards Faithfully Interpretable {NLP} Systems: How Should We Define and Evaluate Faithfulness?},
+  booktitle = {Proceedings of ACL}, year = {2020}, pages = {4198--4205}}
+
+@inproceedings{ismail2020benchmark,
+  author    = {Ismail, Aya Abdelsalam and Gunady, Mohamed and Corrada Bravo, H{\'e}ctor and Feizi, Soheil},
+  title     = {Benchmarking Deep Learning Interpretability in Time Series Predictions},
+  booktitle = {Advances in Neural Information Processing Systems 33}, year = {2020}}
+
+@misc{heimersheim2024patching,
+  author = {Heimersheim, Stefan and Nanda, Neel},
+  title  = {How to use and interpret activation patching},
+  year   = {2024}, eprint = {2404.15255}, archivePrefix = {arXiv}}
+
+@article{geiger2025causal,
+  author  = {Geiger, Atticus and Ibeling, Duligur and Zur, Amir and Chaudhary, Maheep and Chauhan, Sonakshi and Huang, Jing and Arora, Aryaman and Wu, Zhengxuan and Goodman, Noah and Potts, Christopher and Icard, Thomas},
+  title   = {Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability},
+  journal = {Journal of Machine Learning Research}, year = {2025}, volume = {26}, pages = {1--63}}
+
+@inproceedings{geiger2024das,
+  author    = {Geiger, Atticus and Wu, Zhengxuan and Potts, Christopher and Icard, Thomas and Goodman, Noah},
+  title     = {Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations},
+  booktitle = {Proceedings of the Third Conference on Causal Learning and Reasoning (CLeaR)}, series = {PMLR}, volume = {236}, year = {2024}}
+
+@misc{makelov2023subspace,
+  author = {Makelov, Aleksandar and Lange, Georg and Nanda, Neel},
+  title  = {Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching},
+  year   = {2023}, eprint = {2311.17030}, archivePrefix = {arXiv}}
+
+@misc{sutter2025dilemma,
+  author = {Sutter, Denis and Minder, Julian and Hofmann, Thomas and Pimentel, Tiago},
+  title  = {The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?},
+  year   = {2025}, eprint = {2507.08802}, archivePrefix = {arXiv}}
+
+@inproceedings{xiao2024sinks,
+  author    = {Xiao, Guangxuan and Tian, Yuandong and Chen, Beidi and Han, Song and Lewis, Mike},
+  title     = {Efficient Streaming Language Models with Attention Sinks},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2024}, note = {arXiv:2309.17453}}
+
+@inproceedings{gu2025sink,
+  author    = {Gu, Xiangming and Pang, Tianyu and Du, Chao and Liu, Qian and Zhang, Fengzhuo and Du, Cunxiao and Wang, Ye and Lin, Min},
+  title     = {When Attention Sink Emerges in Language Models: An Empirical View},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025}, note = {arXiv:2410.10781}}
+
+@article{ghassemi2021falsehope,
+  author  = {Ghassemi, Marzyeh and Oakden-Rayner, Luke and Beam, Andrew L.},
+  title   = {The false hope of current approaches to explainable artificial intelligence in health care},
+  journal = {The Lancet Digital Health}, year = {2021}, volume = {3}, number = {11}, pages = {e745--e750},
+  note    = {abstract read only; read the full text before quoting}}
+
+% ---------- Models and training ----------
+@article{che2018grud,
+  author  = {Che, Zhengping and Purushotham, Sanjay and Cho, Kyunghyun and Sontag, David and Liu, Yan},
+  title   = {Recurrent Neural Networks for Multivariate Time Series with Missing Values},
+  journal = {Scientific Reports}, year = {2018}, volume = {8}, pages = {6085},
+  note    = {the copy in Resources/ is the 2016 arXiv version}}
+
+@inproceedings{ramapuram2025sigmoid,
+  author    = {Ramapuram, Jason and Danieli, Federico and Dhekane, Eeshan and others},
+  title     = {Theory, Analysis, and Best Practices for Sigmoid Self-Attention},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025}}
+
+@article{tipirneni2022strats,
+  author  = {Tipirneni, Sindhu and Reddy, Chandan K.},
+  title   = {Self-Supervised Transformer for Sparse and Irregularly Sampled Multivariate Clinical Time-Series},
+  journal = {ACM Transactions on Knowledge Discovery from Data}, year = {2022}, volume = {16}, number = {6}}
+
+@inproceedings{lin2017focal,
+  author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  title     = {Focal Loss for Dense Object Detection},
+  booktitle = {Proceedings of ICCV}, year = {2017}, pages = {2980--2988},
+  note      = {Resources/ holds the 2018 version; cite whichever version you read}}
+
+@inproceedings{ke2017lightgbm,
+  author    = {Ke, Guolin and Meng, Qi and Finley, Thomas and others},
+  title     = {{LightGBM}: A Highly Efficient Gradient Boosting Decision Tree},
+  booktitle = {Advances in Neural Information Processing Systems 30}, year = {2017}}
+
+@article{chawla2002smote,
+  author  = {Chawla, Nitesh V. and Bowyer, Kevin W. and Hall, Lawrence O. and Kegelmeyer, W. Philip},
+  title   = {{SMOTE}: Synthetic Minority Over-sampling Technique},
+  journal = {Journal of Artificial Intelligence Research}, year = {2002}, volume = {16}, pages = {321--357}}
+
+@inproceedings{wortsman2022soups,
+  author    = {Wortsman, Mitchell and Ilharco, Gabriel and Gadre, Samir Yitzhak and others},
+  title     = {Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time},
+  booktitle = {Proceedings of ICML}, series = {PMLR}, volume = {162}, year = {2022}}
+
+@inproceedings{caruana1996rankprop,
+  author    = {Caruana, Rich and Baluja, Shumeet and Mitchell, Tom},
+  title     = {Using the Future to ``Sort Out'' the Present: Rankprop and Multitask Learning for Medical Risk Evaluation},
+  booktitle = {Advances in Neural Information Processing Systems 8}, year = {1996}, note = {verify year/venue against the PDF}}
+
+% ---------- Statistics and method ----------
+@article{dersimonian1986meta,
+  author  = {DerSimonian, Rebecca and Laird, Nan},
+  title   = {Meta-analysis in clinical trials},
+  journal = {Controlled Clinical Trials}, year = {1986}, volume = {7}, number = {3}, pages = {177--188}}
+
+@article{riley2011random,
+  author  = {Riley, Richard D. and Higgins, Julian P. T. and Deeks, Jonathan J.},
+  title   = {Interpretation of random effects meta-analyses},
+  journal = {BMJ}, year = {2011}, volume = {342}, pages = {d549}}
+
+@article{benjamini1995fdr,
+  author  = {Benjamini, Yoav and Hochberg, Yosef},
+  title   = {Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing},
+  journal = {Journal of the Royal Statistical Society: Series B}, year = {1995}, volume = {57}, number = {1}, pages = {289--300}}
+
+@article{lakens2017equivalence,
+  author  = {Lakens, Dani{\"e}l},
+  title   = {Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses},
+  journal = {Social Psychological and Personality Science}, year = {2017}, volume = {8}, number = {4}, pages = {355--362}}
+
+@misc{greenacre2021coda,
+  author = {Greenacre, Michael},
+  title  = {Compositional data analysis -- linear algebra, visualization and interpretation},
+  year   = {2021}, eprint = {2110.12439}, archivePrefix = {arXiv}}
+
+@article{theiler1992surrogate,
+  author  = {Theiler, James and Eubank, Stephen and Longtin, Andr{\'e} and Galdrikian, Bryan and Farmer, J. Doyne},
+  title   = {Testing for nonlinearity in time series: the method of surrogate data},
+  journal = {Physica D}, year = {1992}, volume = {58}, pages = {77--94}}
+
+@article{nosek2018prereg,
+  author  = {Nosek, Brian A. and Ebersole, Charles R. and DeHaven, Alexander C. and Mellor, David T.},
+  title   = {The preregistration revolution},
+  journal = {Proceedings of the National Academy of Sciences}, year = {2018}, volume = {115}, number = {11}, pages = {2600--2606},
+  note    = {verify last page (DECISIONS O4: 2606 vs 2605)}}
+
+@inproceedings{mcdermott2024auprc,
+  author    = {McDermott, Matthew B. A. and Zhang, Haoran and Hansen, Lasse Hyldig and Angelotti, Giovanni and Gallifant, Jack},
+  title     = {A Closer Look at {AUROC} and {AUPRC} under Class Imbalance},
+  booktitle = {Advances in Neural Information Processing Systems 37}, year = {2024}}
+
+@article{vancalster2019calibration,
+  author  = {Van Calster, Ben and McLernon, David J. and van Smeden, Maarten and Wynants, Laure and Steyerberg, Ewout W.},
+  title   = {Calibration: the {Achilles} heel of predictive analytics},
+  journal = {BMC Medicine}, year = {2019}, volume = {17}, pages = {230}}
+
+@article{damour2022underspec,
+  author  = {D'Amour, Alexander and Heller, Katherine and Moldovan, Dan and others},
+  title   = {Underspecification Presents Challenges for Credibility in Modern Machine Learning},
+  journal = {Journal of Machine Learning Research}, year = {2022}, volume = {23}, number = {226}, pages = {1--61}}
+
+@article{beaulieujones2021shoulders,
+  author  = {Beaulieu-Jones, Brett K. and Yuan, William and Brat, Gabriel A. and others},
+  title   = {Machine learning for patient risk stratification: standing on, or looking over, the shoulders of clinicians?},
+  journal = {npj Digital Medicine}, year = {2021}, volume = {4}, pages = {62}}
+
+@article{collins2024tripodai,
+  author  = {Collins, Gary S. and Moons, Karel G. M. and Dhiman, Paula and others},
+  title   = {{TRIPOD+AI} statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods},
+  journal = {BMJ}, year = {2024}, volume = {385}, pages = {e078378}}
+
+@article{moons2025probastai,
+  author  = {Moons, Karel G. M. and Damen, Johanna A. A. and Kaul, Tabea and others},
+  title   = {{PROBAST+AI}: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods},
+  journal = {BMJ}, year = {2025}, volume = {388}, pages = {e082505}, note = {abstract read only}}
+
+@article{mather2011abc,
+  author  = {Mather, Mara and Sutherland, Matthew R.},
+  title   = {Arousal-Biased Competition in Perception and Memory},
+  journal = {Perspectives on Psychological Science}, year = {2011}, volume = {6}, number = {2}, pages = {114--133}}
+
+@article{reynolds2009normalization,
+  author  = {Reynolds, John H. and Heeger, David J.},
+  title   = {The Normalization Model of Attention},
+  journal = {Neuron}, year = {2009}, volume = {61}, number = {2}, pages = {168--185}}
+
+
+% ---------- Added Dec 2026 (verified) ----------
+@inproceedings{vaswani2017attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  year      = {2017},
+  eprint    = {1706.03762},
+  archivePrefix = {arXiv}
+}
+@article{hochreiter1997lstm,
+  author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Computation},
+  volume  = {9},
+  number  = {8},
+  pages   = {1735--1780},
+  year    = {1997},
+  doi     = {10.1162/neco.1997.9.8.1735}
+}
+@inproceedings{peng2023rwkv,
+  author    = {Peng, Bo and others},
+  title     = {{RWKV}: Reinventing {RNNs} for the Transformer Era},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2023},
+  pages     = {14048--14077},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.findings-emnlp.936}
+}
+
+% ---------- Background reading (PDF in Resources/; checked against Crossref or the PDF, Dec 2026) ----------
+@inproceedings{peters2019sparse,
+  author    = {Peters, Ben and Niculae, Vlad and Martins, Andr{\'e} F. T.},
+  title     = {Sparse Sequence-to-Sequence Models},
+  booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},
+  pages     = {1504--1519},
+  year      = {2019},
+  doi       = {10.18653/v1/P19-1146}
+}
+@inproceedings{vig2020causal,
+  author    = {Vig, Jesse and Gehrmann, Sebastian and Belinkov, Yonatan and Qian, Sharon and Nevo, Daniel and Singer, Yaron and Shieber, Stuart},
+  title     = {Investigating Gender Bias in Language Models Using Causal Mediation Analysis},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  year      = {2020}
+}

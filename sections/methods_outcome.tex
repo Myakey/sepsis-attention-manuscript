@@ -1,0 +1,32 @@
+% ============================================================================================
+%  SUBSECTION: Outcome and Prediction Horizons
+%  OWNER:  Andrew
+%  LENGTH: one paragraph
+% ============================================================================================
+%  HOW TO WRITE THIS FILE
+%   1. Write in English, ONE SENTENCE PER LINE, below the \section/\subsection line.
+%   2. Turn each "% >" point into one sentence (two at most). Keep the order.
+%   3. Copy numbers exactly from the source listed below. Never invent or round them.
+%   4. Cite with \cite{key}, using ONLY the keys listed below (all are in references.bib).
+%      Example: Attention can change without changing predictions~\cite{jain2019attention}.
+%   5. Delete each "% >" line once your sentence covers it, and delete the \TODO line at the end.
+%   6. git pull before you start; commit and push when you stop. Then tell Miaki.
+%   Never write: "first", "state of the art", "clinically useful", "attention is meaningless",
+%   "no association", or "pre-registered" on its own (write "frozen in advance").
+%  SOURCES TO CHECK NUMBERS: v1 Section III-B, slide 8 speaker notes
+%  KEYS YOU MAY CITE: singer2016sepsis3
+% ============================================================================================
+
+\subsection{Outcome and Prediction Horizons}
+
+% > Sepsis-3 onset \cite{singer2016sepsis3}: suspected infection plus a SOFA rise of 2 or more.
+% > A row is positive if onset falls within the next 6 h; rows after onset are removed, so the model forecasts rather than recognizes sepsis.
+% > Three heads: t+1, t+3, t+6; what goes in each hour and what comes out (a risk per horizon, updated hourly).
+% > 11,731 septic stays; onset before ICU hour 4 in 51.3%, before hour 12 in 65.3%; early-onset stays kept, so the model predicts from ICU hour 1.
+
+% EXAMPLE of the style (rewrite it in your own words, do not copy):
+% Sepsis onset followed the Sepsis-3 definition~\cite{singer2016sepsis3}: a suspected infection together with a SOFA increase of at least two points.
+
+% Miaki adds one sentence on how suspicion of infection and onset time were derived (COHORT.md).
+
+\TODO{Andrew: write this part, then delete this line}
