@@ -19,20 +19,28 @@
 
 \subsection{Model Architecture and Attention Arms}
 
+NAVI processes every hour through a GRU-D input-decay layer~\cite{che2018grud} and a clinical embedding with separate pathways for values, missing-data indicators and static variables, and then a fixed sinusoidal encoding of the ICU hour is added to the result.
+The embedded sequence is then passed to a Transformer encoder with a causal mask~\cite{vaswani2017attention}, so each hour can only attend to itself and the hours before it.
+The encoder has a width of 768 and four layers, with eight attention heads in each layer, a feed-forward expansion factor of three and a dropout rate of 0.148, for a total of 24.3 million parameters.
+There are three linear output heads that forecast sepsis onset at $t{+}1$, $t{+}3$ and $t{+}6$ hours.
+We also added an auxiliary head that forecasts the physiology of the next hour, which is only used during training with a loss weight of 0.05.
+We took the hyperparameters from a 30-trial Optuna search done in an earlier stage of the project, including a learning rate of $2.53\times10^{-5}$ and a batch size of 32.
+We trained the model with focal loss ($\gamma=1$)~\cite{lin2017focal} since positive hours are rare, for up to 24 epochs with early stopping after 8 epochs without improvement.
+After training, we averaged the weights of the five best checkpoints~\cite{wortsman2022soups}.
 
-% ---- Architecture ----
-% > NAVI: GRU-D decay \cite{che2018grud}, clinical embedding (value, missingness and static pathways), sinusoidal ICU-hour encoding.
-% > Causally masked Transformer encoder \cite{vaswani2017attention}: hour t sees only hours up to t.
-% > Width 768, 4 layers x 8 heads, FFN x3, dropout 0.148, 24.3 M parameters; three heads (t+1, t+3, t+6) + a next-hour head used only in training (weight 0.05).
-% > Hyperparameters from a 30-trial Optuna search: lr 2.53e-5, batch 32; focal loss gamma = 1 \cite{lin2017focal}; up to 24 epochs, patience 8; top-5 checkpoint averaging \cite{wortsman2022soups}.
-
-% ---- Softmax and sigmoid arms ----
-% > Score z = q k / sqrt(d_h); softmax equation: weights compete and sum to 1.
-% > Sigmoid equation sigma(z - log T) \cite{ramapuram2025sigmoid}: each weight set independently.
-% > Same initial weights and batches (tested); sigmoid used 2x warmup, with a softmax warmup control.
-% > Five seeds each (42, 1042, 2042, 3042, 4042); kernel arm exploratory, three seeds.
-
-% EXAMPLE of the style (rewrite it in your own words, do not copy):
-% NAVI passes every ICU hour through a GRU-D decay layer~\cite{che2018grud} before a causally masked Transformer encoder.
-
-\TODO{Jovan: write this part, then delete this line}
+For a query hour $t$ and a key hour $j \le t$, each attention head computes a score $z_{tj} = \mathbf{q}_t^{\top}\mathbf{k}_j/\sqrt{d_h}$, where $d_h$ is the dimension of the head.
+In the softmax arm, the scores of each query are normalized,
+\begin{equation}
+  a_{tj} = \frac{\exp(z_{tj})}{\sum_{i \le t} \exp(z_{ti})},
+\end{equation}
+so the weights in a row always sum to one.
+This means that if one hour gets more weight, the other hours have to get less.
+In the sigmoid arm~\cite{ramapuram2025sigmoid}, each weight is set independently,
+\begin{equation}
+  a_{tj} = \sigma\!\left(z_{tj} - \log T_t\right),
+\end{equation}
+where $\sigma$ is the logistic function and $T_t$ is the number of keys that query $t$ can see.
+Both arms started from the same initial weights and were trained on the same batches, and we confirmed this with an automated test.
+Since the sigmoid arm used twice the learning-rate warmup of the softmax arm, we also trained a softmax model with the same longer warmup (three seeds) to check that the warmup does not explain any difference between the arms.
+We trained each arm with five seeds (42, 1042, 2042, 3042 and 4042).
+We also trained a third arm with three seeds, in which a radial-basis-function kernel replaces the dot product, and we treat it as exploratory.
