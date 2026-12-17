@@ -19,7 +19,24 @@
 
 \subsection{Alternative Explanation Layers}
 
-% > No candidate passed the scorecard on both folds (Table: VarTok / kernel / sigmoid by delta AUROC, screen, deletion, stability).
-% > VarTok -0.011 AUROC on CONF-B, stability 0.563 (needed 0.785); kernel ABSENT on the screen and failed deletion; sigmoid failed deletion and stability.
+Not even a single one of the three candidates passed the scorecard on both folds (Table~\ref{tab:layers}).
+VarTok lost 0.011 AUROC compared to the softmax arm on \fold{conf-b}, which goes over the 0.01 limit, and its severity screen depended on the seed.
+VarTok was also not quite stable between seeds compared to raw softmax attention, with a stability of 0.563 while 0.785 was needed.
+The kernel arm maintained the accuracy of the softmax arm, but its result was ABSENT on the severity screen, and it failed both deletion and stability.
+The sigmoid arm was PRESENT on the severity screen on both folds, but it failed deletion and stability.
 
-\TODO{Jovan: write this part, then delete this line}
+\begin{table}[t]
+\centering
+\caption{Scorecard of the alternative explanation layers, \fold{val} / \fold{conf-b}. $\Delta$AUROC is relative to the softmax arm. Stability is the mean rank correlation between seeds; 0.785 was required.}
+\label{tab:layers}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Layer & $\Delta$AUROC & Screen & Deletion & Stability \\
+\midrule
+VarTok  & $-0.006$ / $-0.011$  & seed-dep. & pass & 0.563 \\
+Kernel  & $-0.002$ / $-0.0004$ & ABSENT    & fail & 0.726 \\
+Sigmoid & $-0.007$ / $+0.001$  & PRESENT   & fail & 0.631 \\
+\bottomrule
+\end{tabular}
+\end{table}
