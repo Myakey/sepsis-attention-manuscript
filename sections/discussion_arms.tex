@@ -21,4 +21,8 @@
 % > Near-equal performance (sigmoid 0.007 AUROC behind); sigmoid gates act independently (kappa near 0) while softmax renormalizes.
 % > No mechanism contrast is claimed: the screening variables differ by arm, and the sigmoid arm barely uses how its attention is spread (uniform rows cost 0.01-0.02 in 4 seeds).
 
+The two arms performed almost equally, with the sigmoid arm 0.007 AUROC behind the softmax arm, but their attention behaved differently.
+The sigmoid gates acted independently of each other ($\kappa$ near zero)~\cite{ramapuram2025sigmoid}, while the softmax arm renormalized every row so that its weights summed to one.
+However, we do not claim that the two arms use different mechanisms, since the screening variables differ between the arms.
+In addition, the sigmoid arm barely uses how its attention is spread, as making its rows uniform cost only 0.01 to 0.02 AUROC in four of the five seeds.
 \TODO{Jovan: write this part, then delete this line}
