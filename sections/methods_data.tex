@@ -35,6 +35,12 @@
 
 % Table 1 (cohort characteristics by fold) goes here later -- Miaki will add it.
 
-We used MIMIC-IV version 3.1 ~\cite{johnson2023mimiciv} and processed each ICU stay into one row for each hour. The result being 74,704 ICU stays from 56,075 patients, totaling into 3,966,669 rows, with 1.15\% of rows being labeled as positive. Each stay is represented by its last 168 hours, while most stays are below this threshold resulting in 96.0\% of stays were evaluated from their first ICU hour.
+We used MIMIC-IV version 3.1 ~\cite{johnson2023mimiciv} and processed each ICU stay into one row for each hour. 
+The result being 74,704 ICU stays from 56,075 patients, totaling into 3,966,669 rows, with 1.15\% of rows being labeled as positive. 
+Each stay is represented by its last 168 hours, while most stays are below this threshold resulting in 96.0\% of stays were evaluated from their first ICU hour.
 
-The input for the model consists of 36 time-varying variables (vitals, blood gases, chemistry, hematology, GCS, urine-output) and static variables (age, hospital-to-ICU time, unit, sex). Each time-varying variable is then fed into the model as three channels: value, measured indicator, and hours since last measured. Missing values are handled by forward filling combined with GRU-D learned decay toward the mean ~\cite{che2018grud}, and never to be filled backward. Our reasoning for using decay is that labs are missing 91-99\% of hours. SOFA score, suspicion-of-infection timeand onset times were excluded from the inputs, with an automated test confirming that none of these variables reaching the model.
+The input for the model consists of 36 time-varying variables (vitals, blood gases, chemistry, hematology, GCS, urine-output) and static variables (age, hospital-to-ICU time, unit, sex). 
+Each time-varying variable is then fed into the model as three channels: value, measured indicator, and hours since last measured. 
+Missing values are handled by forward filling combined with GRU-D learned decay toward the mean ~\cite{che2018grud}, and never to be filled backward. 
+Our reasoning for using decay is that labs are missing 91-99\% of hours. 
+SOFA score, suspicion-of-infection timeand onset times were excluded from the inputs, with an automated test confirming that none of these variables reaching the model.

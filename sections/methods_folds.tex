@@ -26,4 +26,10 @@
 % EXAMPLE of the style (rewrite it in your own words, do not copy):
 % The data were split once into six folds by patient, so that no patient appears in two folds.
 
-The data is split into six subject-exclusive folds ordered by time (SHA-1 65441cff1a47). The folds contained 33,057 subjects for \fold{fit}, 5,880 for \fold{val}, 6,340 for \fold{loc}, 4,060 for \fold{conf-a}, 4,167 for \fold{conf-b}, and 2,571 for \fold{ext}. \fold{fit} is used to train models, \fold{val} is used to select the models. \fold{loc} is used to set the thresholds for the causal analyses. \fold{conf-a} confirms the thresholds, and \fold{conf-b} confirms the choice of explanation layer. \fold{ext} being the final test fold, and is opened only once. Preprocessing statistics are computed from \fold{fit} only, and a code guard in the analysis code ensuring each reserved fold to be opened only once in a fixed order.
+The data is split into six subject-exclusive folds ordered by time (SHA-1 65441cff1a47). 
+The folds contained 33,057 subjects for \fold{fit}, 5,880 for \fold{val}, 6,340 for \fold{loc}, 4,060 for \fold{conf-a}, 4,167 for \fold{conf-b}, and 2,571 for \fold{ext}. 
+\fold{fit} is used to train models, \fold{val} is used to select the models. 
+\fold{loc} is used to set the thresholds for the causal analyses. 
+\fold{conf-a} confirms the thresholds, and \fold{conf-b} confirms the choice of explanation layer. 
+\fold{ext} being the final test fold, and is opened only once. 
+Preprocessing statistics are computed from \fold{fit} only, and a code guard in the analysis code ensuring each reserved fold to be opened only once in a fixed order.
