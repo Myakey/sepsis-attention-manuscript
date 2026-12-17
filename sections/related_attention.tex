@@ -19,12 +19,12 @@
 
 \subsection{Attention as Explanation}
 
-% > The debate in text models: attention can change without changing predictions, but whether it explains depends on the test \cite{jain2019attention,serrano2019interpretable,wiegreffe2019attention,bibal2022debate}.
-% > Variants that correct raw weights: norm-weighted attention \cite{kobayashi2020norm}, attention rollout \cite{abnar2020flow}; sparse alternatives to softmax \cite{peters2019sparse}.
-% > Attention sinks: large weights on tokens with little content \cite{xiao2024sinks,gu2025sink}.
-% > Clinical attention models (RETAIN, MGP-AttTCN): leave as \TODO until Miaki adds the verified references.
+Whether attention weights can successfully explain the predictions of a model is still being debated, especially in text models.
+In these models, the attention weights can be changed substantially without changing the prediction, and the weights often fail to show the inputs that contribute most to the decision~\cite{jain2019attention,serrano2019interpretable}.
+Other researchers have argued that whether attention can serve as an explanation depends on how explanation is defined, and on how it is tested~\cite{wiegreffe2019attention,bibal2022debate}.
+Several variants have been proposed to correct the raw weights: norm-weighted attention accounts for the size of the vectors that each weight mixes~\cite{kobayashi2020norm}, attention rollout propagates the weights through the layers of the network~\cite{abnar2020flow}, and sparse alternatives to softmax can set some weights to exactly zero~\cite{peters2019sparse}.
+Language models also place large weights on tokens that carry little content, a pattern known as attention sinks~\cite{xiao2024sinks,gu2025sink}.
 
-% EXAMPLE of the style (rewrite it in your own words, do not copy):
-% In text models, attention weights can be changed considerably without changing the prediction~\cite{jain2019attention}.
 
-\TODO{Jovan: write this part, then delete this line}
+
+
