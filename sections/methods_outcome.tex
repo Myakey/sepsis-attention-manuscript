@@ -19,14 +19,9 @@
 
 \subsection{Outcome and Prediction Horizons}
 
-% > Sepsis-3 onset \cite{singer2016sepsis3}: suspected infection plus a SOFA rise of 2 or more.
-% > A row is positive if onset falls within the next 6 h; rows after onset are removed, so the model forecasts rather than recognizes sepsis.
-% > Three heads: t+1, t+3, t+6; what goes in each hour and what comes out (a risk per horizon, updated hourly).
-% > 11,731 septic stays; onset before ICU hour 4 in 51.3%, before hour 12 in 65.3%; early-onset stays kept, so the model predicts from ICU hour 1.
-
-% EXAMPLE of the style (rewrite it in your own words, do not copy):
-% Sepsis onset followed the Sepsis-3 definition~\cite{singer2016sepsis3}: a suspected infection together with a SOFA increase of at least two points.
-
+For the onset we used Sepsis-3 definition~\cite{singer2016sepsis3}, where an infection is suspected and the SOFA score rises by 2 or more points.
 % Miaki adds one sentence on how suspicion of infection and onset time were derived (COHORT.md).
-
-\TODO{Andrew: write this part, then delete this line}
+For the model that we created it is mainly designed to predict whether a sepsis is going to appear or not on a patient, and it will mark an hour positive if a Sepsis onset falls in the next 6 hours, after that all the hours after onset are removed.
+NAVI has a total of 3 head each head make a prediction on the future hours head 1 predict +1 hour, head 2 predict +3 hour, and head 3 predict +6 hour, for the input NAVI will use the data of the past hour until the current one, making the risk reading update every hour.
+Sepsis normally starts in the earliest hour of an ICU stays out of the 11,731 septic stays, onset came before ICU hour 4 in 51.3\% and before hour 12 in 65.3\%.
+NAVI will make a prediction from hour 1, that is why we kept the early onset stays, to help the output of the prediction.

@@ -19,8 +19,7 @@
 
 \subsection{Transport to PhysioNet 2019}
 
-% > Restricting to the 33 shared variables cost -0.012 AUROC on MIMIC VAL.
-% > Set A 0.700, set B 0.691; PhysioNet -> MIMIC 0.653; A -> B 0.796, B -> A 0.775; calibration slopes 0.70-0.73.
-% > ICU hour alone predicts PhysioNet labels (0.66-0.69) but not MIMIC's (0.48): the drop comes from how cohorts and labels are built, not the hospital.
-
-\TODO{Andrew: write this part, then delete this line}
+By keeping the 33 variables shared with PhysioNet it cost us the results on MIMIC-IV reducing the AUROC on \fold{val} by 0.012, on PhysioNet the model ranked patients less well showed by AUROC 0.700 on set A and 0.691 on set B, and a model trained on PhysioNet reached 0.653 on MIMIC-IV.
+Models moved more easily between the two PhysioNet sets (0.796 from A to B, 0.775 from B to A), and calibration slopes stayed below one (0.70--0.73), so predicted risks were too extreme.
+The labels themselves suggest why, since the ICU hour alone predicts PhysioNet labels showing the value of AUROC 0.66--0.69 but not MIMIC-IV labels (0.48).
+We noticed that the cause of the drop is because of how different each cohort and labels were built, and not because of the change of hospitals.
