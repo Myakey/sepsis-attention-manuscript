@@ -19,13 +19,28 @@
 
 \subsection{Performance and Benchmark}
 
-% > VAL: softmax 0.806 +/- 0.003, sigmoid 0.799 +/- 0.005; sigmoid behind in 5/5 seeds by 0.007.
-% > Gate passed by both arms at every horizon; shuffled-label networks 0.47-0.53 (no label leakage).
-% > EXT: softmax 0.838-0.846 (calibration slope 1.06-1.08), sigmoid 0.826-0.837.
-% > Benchmark vs NAVI on VAL: RWKV +0.010 [+0.005, +0.017], KA +0.001, LSTM -0.027, GRU-D -0.038, LightGBM -0.040 (Table).
-% > By ICU hour at t+6: 0.66 (hours 1-6) to 0.87 (hours 49-168); at the F1 threshold sensitivity 10-21% at precision 6-9%; class balancing never helped (-0.018 to -0.022).
+The performance on both attention arms on \fold{val} is almost the same, with the only difference being the softmax slightly ahead but not much, at AUROC $0.806 \pm 0.003$ compared to $0.799 \pm 0.005$ for sigmoid, and the gap was small but consistent, where the sigmoid trailed in 5/5 seeds, by 0.007, and both arms passed the performance gate at every horizon.
+The network with the label shuffled only gained a score similar to chance level at 0.47 to 0.53, which tells us that no label information has been leaked through the input.
+On fold \fold{ext} that hasn't been touched yet the performance is still good, where the Softmax arm is reaching 0.838--0.846 with a calibration slope of close to 1 at 1.06--1.08, and the sigmoid arm is at 0.826--0.837.
 
-% EXAMPLE of the style (rewrite it in your own words, do not copy):
-% On VAL, the softmax arm reached a mean AUROC of 0.806 over five seeds.
+NAVI scores are competitive with other models baselines however it is not the top performance one (Table~\ref{tab:benchmark}).
+The RWKV-style network did slightly better ($+0.010$ [$+0.005$, $+0.017$]) and the KA-Transformer performed about the same ($+0.001$), while the LSTM, GRU-D and LightGBM all trailed NAVI ($-0.027$, $-0.038$ and $-0.040$).
+The outcome of NAVI prediction depends on how long the patients have been in the ICU, especially on the 6 hour horizon, our test shows an AUROC of 0.66 in ICU hours 1--6 that rose to 0.87 in hours 49--168.
+Because the positive hours are much rarer than the negative ones, the alert stayed imprecise at the F1-optimal threshold, sensitivity was 10--21\% at a precision of 6--9\%, and class balancing never helped and lowered AUROC by 0.018 to 0.022.
 
-\TODO{Andrew: write this part, then delete this line}
+\begin{table}[t]
+\centering
+\caption{Benchmark against NAVI on \fold{val}: difference in AUROC (baseline minus NAVI).}
+\label{tab:benchmark}
+\begin{tabular}{lc}
+\toprule
+Model & $\Delta$AUROC vs NAVI \\
+\midrule
+RWKV-style & $+0.010$ [$+0.005$, $+0.017$] \\
+KA-Transformer & $+0.001$ \\
+LSTM & $-0.027$ \\
+GRU-D & $-0.038$ \\
+LightGBM & $-0.040$ \\
+\bottomrule
+\end{tabular}
+\end{table}

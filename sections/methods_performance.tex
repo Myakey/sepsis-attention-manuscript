@@ -19,9 +19,10 @@
 
 \subsection{Performance Evaluation and Intended Use}
 
-% > AUROC, AUPRC \cite{mcdermott2024auprc}, calibration slope and ECE \cite{vancalster2019calibration}; stay-level bootstrap with 300 resamples; differences on identical rows.
-% > Gate before any attention analysis: AUROC CI above LightGBM and AUPRC >= 3x the positive rate, at every horizon.
-% > One EXT pass; PhysioNet 2019 \cite{reyna2020physionet} with the 33 shared variables, matched stratum (onset >= 4 h, stay >= 8 h).
-% > Intended use in one sentence: flags patients for a second look; not a diagnosis and not tested at the bedside.
-
-\TODO{Andrew: write this part, then delete this line}
+We measured every model the same way.
+The goal is to find out whether NAVI can hold against them or not, we measured it by AUROC, finding the rare positive hours using AUPRC~\cite{mcdermott2024auprc}, and the reliability of the risk values and whether they can be trusted (calibration slope and ECE~\cite{vancalster2019calibration}).
+We did this to ensure that the test is fair for every model and not fully biased on NAVI.
+The confidence intervals came from resampling whole ICU stays 300 times, with each model compared on identical rows.
+Before any attention analysis, the model had to pass a gate at every horizon, where its AUROC confidence interval had to lie above LightGBM, and its AUPRC had to reach at least three times the positive rate, and the final test fold, \fold{ext}, was evaluated in a single pass.
+Not only that, we also ran a test on the PhysioNet 2019 Challenge data~\cite{reyna2020physionet} by using the matched stratum (onset at 4 hours or later, stay of at least 8 hours) and 33 variables the two datasets shared with each other.
+The goal of NAVI is to flag patients that need a second look, so that doctors can pay more attention to those patients, and not to diagnose a patient, NAVI also has not been tested live at the bedside.

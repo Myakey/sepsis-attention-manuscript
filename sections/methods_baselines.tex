@@ -19,11 +19,6 @@
 
 \subsection{Baselines}
 
-% > LightGBM \cite{ke2017lightgbm} with and without the ICU hour; GRU-D \cite{che2018grud}; LSTM \cite{hochreiter1997lstm}; an RWKV-style network \cite{peng2023rwkv}; KA-Transformer \cite{zhu2025ka} under our protocol.
-% > Same folds, labels and inputs; learning rate chosen from three values on VAL; three seeds; NAVI's tuning budget was larger (30 Optuna trials).
-% > Class-balancing variants: oversampling positive windows, and SMOTE \cite{chawla2002smote} for LightGBM.
-
-% EXAMPLE of the style (rewrite it in your own words, do not copy):
-% To put NAVI's performance in context, we trained LightGBM~\cite{ke2017lightgbm}, GRU-D~\cite{che2018grud} and an LSTM~\cite{hochreiter1997lstm} on the same folds.
-
-\TODO{Andrew: write this part, then delete this line}
+To test NAVI's performance we are comparing it to baseline model, the test that we are going to do to make it equal is make the protocol the same for each mode, all of them use the same folds, labels, and input, the models that we used to test against NAVI are LightGBM~\cite{ke2017lightgbm}, trained with and without the ICU hour as an input, GRU-D~\cite{che2018grud}, an LSTM~\cite{hochreiter1997lstm}, the RWKV-style network~\cite{peng2023rwkv}, and the KA-Transformer~\cite{zhu2025ka}.
+Three values on \fold{val} with each baseline trained with three seeds is chosen to test the learning rate, NAVI's own tuning budget was larger, with 30 Optuna trials helping us to tune NAVI's performance.
+After that we tested two class balancing variants by oversampling positive windows, and SMOTE~\cite{chawla2002smote} for LightGBM.
