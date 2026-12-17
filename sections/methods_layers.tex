@@ -19,7 +19,9 @@
 
 \subsection{Alternative Explanation Layers}
 
-% > Candidates chosen by a pre-specified decision table: VarTok (one token per measured value, exactly additive readout, after \cite{tipirneni2022strats}), kernel arm, sigmoid arm.
-% > Scorecard: performance, severity screen, deletion, seed stability; scored on VAL, confirmed on CONF-B.
-
-\TODO{Jovan: write this part, then delete this line}
+To prevent the candidates from being chosen manually, we chose the candidate explanation layers by applying a decision table, defined in advance, to the results of the previous analyses.
+The table chose three candidates, which are the kernel arm, the sigmoid arm, and a variable-token model (VarTok) based on~\cite{tipirneni2022strats}.
+VarTok gives its own token to every variable that was measured in every hour, and a small attention readout adds up their contributions, so that the prediction shows the exact contribution of each named measurement.
+Every candidate uses the same hyperparameters as its matched softmax model, without additional tuning.
+We graded every candidate using four criteria: first is performance, in which the AUROC cannot drop more than 0.01 below the softmax arm; second is the severity screen against each candidate's own controls; third is deletion, in which deleting the top 20\% of hours by attribution has to lower the prediction more than random deletion and more than softmax attention; and last is stability between seeds.
+The candidates were graded on \fold{val}, and the result was then confirmed once on \fold{conf-b}.
